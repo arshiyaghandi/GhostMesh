@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: 'otel-collector'
+    static_configs:
+      - targets: ['otel-collector:8889']
+
+  - job_name: 'ghostmesh-backend'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'ghostmesh-api:8080'
+          - 'telemetry-ingestion:8081'
+          - 'stream-processor:8082'
+          - 'anomaly-engine:8083'
+          - 'topology-engine:8084'
+          - 'root-cause-engine:8085'
+          - 'alert-engine:8086'
+
+  - job_name: 'ghostmesh-simulator'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'account-service:8091'
+          - 'payment-service:8092'
+          - 'order-service:8093'

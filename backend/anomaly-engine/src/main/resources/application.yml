@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: anomaly-engine
+  r2dbc:
+    url: ${SPRING_R2DBC_URL:r2dbc:postgresql://localhost:5432/ghostmesh}
+    username: ${SPRING_R2DBC_USERNAME:ghostmesh}
+    password: ${SPRING_R2DBC_PASSWORD:ghostmesh_dev_password}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:ghostmesh_redis_dev}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+ghostmesh:
+  anomaly:
+    min-samples: ${GHOSTMESH_ANOMALY_MIN_SAMPLES:5}
+    z-score-threshold: ${GHOSTMESH_ANOMALY_ZSCORE_THRESHOLD:2.5}
+    moving-avg-deviation-ratio: ${GHOSTMESH_ANOMALY_MA_RATIO:0.35}
+    ewma-deviation-ratio: ${GHOSTMESH_ANOMALY_EWMA_RATIO:0.30}
+    trend-slope-threshold: ${GHOSTMESH_ANOMALY_SLOPE_THRESHOLD:15.0}
+    std-dev-cv-threshold: ${GHOSTMESH_ANOMALY_CV_THRESHOLD:0.40}

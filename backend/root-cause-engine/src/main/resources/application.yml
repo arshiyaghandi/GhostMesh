@@ -1,0 +1,33 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: root-cause-engine
+  r2dbc:
+    url: ${SPRING_R2DBC_URL:r2dbc:postgresql://localhost:5432/ghostmesh}
+    username: ${SPRING_R2DBC_USERNAME:ghostmesh}
+    password: ${SPRING_R2DBC_PASSWORD:ghostmesh_dev_password}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:ghostmesh_redis_dev}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+ghostmesh:
+  rca:
+    correlation-window-seconds: 120
+    incident-cooldown-seconds: 60
+    min-risk-for-incident: 60.0
